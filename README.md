@@ -7,6 +7,7 @@ A command-line Python application for loading undirected weighted graphs from te
 * `traversal.py`: Depth-First Search (`DFS`) and Breadth-First Search (`BFS`) implementations.
 * `main.py`: CLI entry point supporting both interactive menu mode and command-line arguments.
 * `input_sample.txt`: Sample graph input file.
+* `concepts/`: Concept notes explaining the graph data structures and implemented algorithms.
 
 ## Requirements
 * Python 3.8 or higher (uses Python Standard Library only; no external dependencies required).
