@@ -42,6 +42,7 @@ def load_graph_from_file(filepath: str) -> Graph | None:
         m = int(first_line[1])
 
         graph = Graph(n)
+        seen_edges = set()
 
         # อ่าน M บรรทัดถัดไป
         for i in range(1, m + 1):
@@ -53,6 +54,20 @@ def load_graph_from_file(filepath: str) -> Graph | None:
             v = int(parts[1])
             # รองรับทั้งค่าน้ำหนักจำนวนเต็มและทศนิยม
             w = float(parts[2]) if '.' in parts[2] else int(parts[2])
+
+            if not (0 <= u < n and 0 <= v < n):
+                print(f"❌ ข้อผิดพลาด: จุดยอด ({u}, {v}) อยู่นอกช่วง 0 ถึง {n - 1}")
+                return None
+            if u == v:
+                print(f"❌ ข้อผิดพลาด: ห้ามมีเส้นเชื่อมกลับมาหาจุดยอดเดิม ({u} -> {v})")
+                return None
+
+            edge_key = (min(u, v), max(u, v))
+            if edge_key in seen_edges:
+                print(f"❌ ข้อผิดพลาด: พบเส้นเชื่อมซ้ำระหว่างจุด {edge_key[0]} และ {edge_key[1]}")
+                return None
+            seen_edges.add(edge_key)
+
             graph.add_edge(u, v, w)
 
         print(f"✅ โหลดกราฟสำเร็จ: มี {graph.num_vertices} จุดยอด และ {len(graph.edge_list)} เส้นเชื่อม")

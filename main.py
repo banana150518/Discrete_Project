@@ -1,6 +1,7 @@
 import sys
 import argparse
 from graph import load_graph_from_file, Graph
+from traversal import run_dfs_bfs
 
 def run_menu_mode(graph: Graph):
     """โหมดเมนู Interactive: ให้ผู้ใช้กดเลือกตัวเลขใน Terminal"""
@@ -8,7 +9,7 @@ def run_menu_mode(graph: Graph):
         print("\n" + "=" * 45)
         print("                 เมนูอัลกอริทึม                ")
         print("=" * 45)
-        print("1. DFS & BFS (คนที่ 2 ทำ)")
+        print("1. DFS & BFS - ท่องกราฟจากจุดเริ่มต้น")
         print("2. Dijkstra - หาเส้นทางสั้นสุด (คนที่ 2 ทำ)")
         print("3. Prim - หา Minimum Spanning Tree (คนที่ 3 ทำ)")
         print("4. Kruskal - หา Minimum Spanning Tree (คนที่ 3 ทำ)")
@@ -24,8 +25,8 @@ def run_menu_mode(graph: Graph):
                 if not (0 <= start < graph.num_vertices):
                     print("❌ จุดยอดอยู่นอกช่วง!")
                     continue
-                print(f"\n[เรียกฟังก์ชัน DFS & BFS] เริ่มที่จุดยอด: {start}")
-                # TODO (คนที่ 2): dfs_bfs(graph, start)
+                print(f"\n[ผลการค้นหา DFS & BFS] เริ่มที่จุดยอด: {start}")
+                run_dfs_bfs(graph, start, mode="dfs_bfs")
             except ValueError:
                 print("❌ กรุณาป้อนตัวเลขจำนวนเต็ม")
 
@@ -80,8 +81,11 @@ def run_cli_args_mode(args, graph: Graph):
         if args.start is None:
             print("❌ โปรดระบุจุดเริ่มต้นด้วย --start <node>")
             return
+        if not (0 <= args.start < graph.num_vertices):
+            print(f"❌ จุดยอด {args.start} อยู่นอกช่วง 0 ถึง {graph.num_vertices - 1}")
+            return
         print(f"🚀 รัน {algo.upper()} | จุดเริ่มต้น: {args.start}")
-        # TODO (คนที่ 2): เรียก dfs/bfs
+        run_dfs_bfs(graph, args.start, mode=algo)
 
     elif algo == 'dijkstra':
         if args.start is None or args.end is None:
