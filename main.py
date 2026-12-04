@@ -2,6 +2,8 @@ import sys
 import argparse
 from graph import load_graph_from_file, Graph
 from traversal import run_dfs_bfs
+from mst import run_prim, run_kruskal
+from shortest_path import run_dijkstra
 
 
 def run_menu_mode(graph: Graph) -> None:
@@ -11,9 +13,9 @@ def run_menu_mode(graph: Graph) -> None:
         print("              Algorithm Menu")
         print("=" * 45)
         print("1. DFS & BFS (Graph Traversal)")
-        print("2. Dijkstra (Shortest Path) [TODO]")
-        print("3. Prim (Minimum Spanning Tree) [TODO]")
-        print("4. Kruskal (Minimum Spanning Tree) [TODO]")
+        print("2. Dijkstra (Shortest Path)")
+        print("3. Prim (Minimum Spanning Tree)")
+        print("4. Kruskal (Minimum Spanning Tree)")
         print("5. Show Graph Structure (Adjacency & Edge List)")
         print("0. Exit")
         print("-" * 45)
@@ -38,7 +40,7 @@ def run_menu_mode(graph: Graph) -> None:
                 if not (0 <= src < graph.num_vertices and 0 <= dest < graph.num_vertices):
                     print(f"Error: Vertices must be between 0 and {graph.num_vertices - 1}.")
                     continue
-                print(f"\n[Dijkstra] {src} -> {dest} (Not implemented yet)")
+                run_dijkstra(graph, src, dest)
             except ValueError:
                 print("Error: Please enter a valid integer.")
 
@@ -48,12 +50,12 @@ def run_menu_mode(graph: Graph) -> None:
                 if not (0 <= start < graph.num_vertices):
                     print(f"Error: Vertex must be between 0 and {graph.num_vertices - 1}.")
                     continue
-                print(f"\n[Prim] Start vertex: {start} (Not implemented yet)")
+                run_prim(graph, start)
             except ValueError:
                 print("Error: Please enter a valid integer.")
 
         elif choice == "4":
-            print("\n[Kruskal] (Not implemented yet)")
+            run_kruskal(graph)
 
         elif choice == "5":
             print("\nGraph Structure:")
@@ -92,7 +94,7 @@ def run_cli_args_mode(args, graph: Graph) -> None:
         if not (0 <= args.start < graph.num_vertices and 0 <= args.end < graph.num_vertices):
             print(f"Error: Vertices must be in range [0, {graph.num_vertices - 1}].")
             return
-        print(f"Running Dijkstra: {args.start} -> {args.end} (Not implemented yet)")
+        run_dijkstra(graph, args.start, args.end)
 
     elif algo == "prim":
         if args.start is None:
@@ -101,10 +103,10 @@ def run_cli_args_mode(args, graph: Graph) -> None:
         if not (0 <= args.start < graph.num_vertices):
             print(f"Error: Vertex {args.start} is out of range [0, {graph.num_vertices - 1}].")
             return
-        print(f"Running Prim from vertex {args.start} (Not implemented yet)")
+        run_prim(graph, args.start)
 
     elif algo == "kruskal":
-        print("Running Kruskal (Not implemented yet)")
+        run_kruskal(graph)
 
 
 def main() -> None:
@@ -128,7 +130,7 @@ def main() -> None:
         filepath = input("Enter graph file path (e.g., input_sample.txt): ").strip()
 
     graph = load_graph_from_file(filepath)
-    if not graph:
+    if graph is None:
         sys.exit(1)
 
     if args.algo:
