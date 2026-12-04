@@ -4,7 +4,7 @@ import argparse
 from graph import load_graph_from_file, Graph
 from traversal import run_dfs_bfs
 from mst import run_prim, run_kruskal
-from shortest_path import run_dijkstra
+from dijkstra import run_dijkstra
 
 
 def run_menu_mode(graph: Graph) -> None:

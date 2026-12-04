@@ -51,3 +51,25 @@ def dijkstra(graph: Graph, src: int, dest: int) -> tuple[float, list[int]]:
 
     path.reverse()
     return distances[dest], path
+
+def print_dijkstra_result(src: int, dest: int, distance: float, path: list[int]) -> None:
+    """Display shortest path and total distance."""
+    print("\n--- Method: Dijkstra (Shortest Path) ---")
+    print(f"Source: {src}, Destination: {dest}")
+
+    if not path:
+        print(f"No path exists from {src} to {dest}.")
+        return
+
+    print(f"Shortest Path: {' -> '.join(map(str, path))}")
+    print(f"Total Distance: {distance}")
+
+
+def run_dijkstra(graph: Graph, src: int, dest: int) -> None:
+    """Execute Dijkstra from src to dest and print results."""
+    try:
+        distance, path = dijkstra(graph, src, dest)
+    except ValueError as e:
+        print(f"Error: {e}")
+        return
+    print_dijkstra_result(src, dest, distance, path)
